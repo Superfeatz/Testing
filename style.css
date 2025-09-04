@@ -1,0 +1,70 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Navbar dasar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #333;
+  padding: 12px 20px;
+}
+
+.logo {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  display: none; /* default hidden di desktop */
+}
+
+/* Menu default di desktop */
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li a {
+  color: white;
+  text-decoration: none;
+}
+
+.menu li a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive rules */
+@media (max-width: 768px) {
+  .menu-btn {
+    display: block; /* tampilkan tombol ☰ */
+  }
+  .menu {
+    display: none; /* sembunyikan menu */
+    flex-direction: column;
+    background: #444;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    width: 160px;
+    border-radius: 4px;
+  }
+  .menu.show {
+    display: flex; /* tampil saat toggle */
+  }
+  .menu li {
+    border-bottom: 1px solid #555;
+    padding: 10px;
+  }
+}
